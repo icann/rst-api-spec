@@ -12,6 +12,7 @@ tags:
   - name: Starting test runs
   - name: Test administration
   - name: IDN table management
+  - name: User management (OT&E)
 
 info:
   version: #include tmp/version.txt
@@ -37,7 +38,7 @@ info:
     ### Change Log
 
     * v2026.10 (2026-11-30):
-      * API endpoints for user management (admin only, OT&E only)
+      * API endpoints for User management (OT&E) (admin only, OT&E only)
         ([#81](https://github.com/icann/rst-api-spec/issues/81)).
 
       * Fix schema for `PUT /v1/table/{id}`
@@ -745,6 +746,8 @@ paths:
 
   /v1/user:
     post:
+      tags:
+        - User management (OT&E)
       operationId: createOTEUser
       description: |
         Create a new user, specified by the TLSA hostname. Only internal users
@@ -783,6 +786,8 @@ paths:
           format: hostname
 
     put:
+      tags:
+        - User management (OT&E)
       operationId: updateOTEUser
       description: |
         Update the user specified by the TLSA hostname. Only internal users
@@ -804,6 +809,8 @@ paths:
           description: A successful result.
 
     delete:
+      tags:
+        - User management (OT&E)
       operationId: deleteOTEUser
       description: |
         Delete the user specified by the TLSA hostname. Only internal users
@@ -814,6 +821,8 @@ paths:
         '204':
           description: A successful result.
     head:
+      tags:
+        - User management (OT&E)
       operationId: checkOTEUser
       description: |
         Check whether the user specified by the TLSA hostname exists. Only
