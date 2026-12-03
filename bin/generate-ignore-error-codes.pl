@@ -11,21 +11,23 @@ my $ignore = {};
 say STDERR 'generating YAML fragment for ignoreErrorCodes...';
 
 foreach my $case ($spec->cases) {
-    $ignore->{$case->id} = {
-        type => q{array},
-        minItems => 1,
-        items => {
-            type => q{string},
-            enum => [],
-        }
-    };
-
     my @errors =    grep { q{ERROR} eq $_->severity }
                     grep { q{RST_EXCEPTION} ne $_->id }
                     $case->errors;
 
-    foreach my $error (@errors) {
-        push(@{$ignore->{$case->id}->{items}->{enum}}, $error->id);
+    if (scalar(@errors) > 0) {
+        $ignore->{$case->id} = {
+            type => q{array},
+            minItems => 1,
+            items => {
+                type => q{string},
+                enum => [],
+            }
+        };
+
+        foreach my $error (@errors) {
+            push(@{$ignore->{$case->id}->{items}->{enum}}, $error->id);
+        }
     }
 }
 
