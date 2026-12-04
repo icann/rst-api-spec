@@ -1440,7 +1440,24 @@ components:
         table object.
       type: object
       additionalProperties: false
+      required:
+        - tableID
+        - active
+        - rsp
+        - tag
+        - version
+        - isReferenceLGR
+        - permittedVariantPolicies
+        - testLabels
       properties:
+        tableID:
+          description: |
+            The unique ID for this table. The value of this property MUST be the
+            same as the current value for the object being updated, it cannot be
+            changed.
+          type: string
+          example: 3f07afce-cc4c-4cd8-b1ca-391167b7c6f4
+
         active:
           description: |
             Indicates whether this table is available for use in testing. If
