@@ -51,7 +51,13 @@ sub munge_schema {
 
     if ('string' eq $schema->{type}) {
         if ('url' eq $schema->{format}) {
-            $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidUrl';
+            if ($id =~/baseURLs?$/i) {
+                $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidRdapBaseUrl';
+
+            } else {
+                $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidUrl';
+
+            }
 
         } elsif ('hostname' eq $schema->{format}) {
             $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidHostname';
