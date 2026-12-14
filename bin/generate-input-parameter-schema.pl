@@ -29,7 +29,7 @@ foreach my $input ($spec->inputs) {
         $schema->{$input->id}->{pattern} = SAFE_FILENAME_REGEXP;
     }
 
-    munge_schema($schema->{$input->id});
+    munge_schema($schema->{$input->id}, $input->{id});
 }
 
 say STDERR 'generating YAML fragment for input parameter schemas...';
@@ -43,7 +43,7 @@ print $yaml;
 say STDERR 'done';
 
 sub munge_schema {
-    my $schema = shift;
+    my ($schema, $id) = @_;
 
     if (!exists($schema->{example}) && exists($schema->{default})) {
         $schema->{example} = $schema->{default};
@@ -51,7 +51,13 @@ sub munge_schema {
 
     if ('string' eq $schema->{type}) {
         if ('url' eq $schema->{format}) {
-            $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidUrl';
+            if ($id =~/baseURLs?$/i) {
+                $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidRdapBaseUrl';
+
+            } else {
+                $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidUrl';
+
+            }
 
         } elsif ('hostname' eq $schema->{format}) {
             $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidHostname';
@@ -60,7 +66,7 @@ sub munge_schema {
 
     } elsif ('object' eq $schema->{type}) {
         foreach my $property (keys(%{$schema->{properties}})) {
-            munge_schema($schema->{properties}->{$property});
+            munge_schema($schema->{properties}->{$property}, $id);
         }
 
     } elsif ('array' eq $schema->{type}) {
@@ -74,7 +80,7 @@ sub munge_schema {
             $schema->{'x-field-extra-annotation'} = '@org.icann.rst.commons.annotations.ValidHostnameList';
 
         } else {
-            munge_schema($schema->{items}) if ($schema->{items});
+            munge_schema($schema->{items}, $id) if ($schema->{items});
 
         }
     }
