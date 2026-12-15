@@ -200,6 +200,7 @@ paths:
         be used in OT&E.
       operationId: createTest
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -279,6 +280,7 @@ paths:
 
         INTERNAL_USER_ACCESS_CONTROL_POLICY
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -318,6 +320,7 @@ paths:
           schema:
             type: string
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -351,6 +354,7 @@ paths:
           schema:
             type: string
       requestBody:
+        required: true
         content:
           multipart/form-data:
             schema:
@@ -487,6 +491,7 @@ paths:
         overridden. The current value of this propert **MUST** be either
         `exception` or `fail`.
       requestBody:
+        required: true
         content:
           'application/x-www-form-urlencoded':
             schema:
@@ -589,6 +594,7 @@ paths:
         This operation is not available to external users in production, but may
         be used in OT&E.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -647,6 +653,7 @@ paths:
         This operation is not available to external users in production, but may
         be used in OT&E.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -750,6 +757,7 @@ paths:
         Create a new user, specified by the TLSA hostname. Only internal users
         have access to this endpoint, and only in OT&E.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -788,6 +796,7 @@ paths:
         Update the user specified by the TLSA hostname. Only internal users
         have access to this endpoint, and only in OT&E.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
